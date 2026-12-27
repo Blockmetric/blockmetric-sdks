@@ -1,0 +1,75 @@
+{
+  "name": "blockmetric",
+  "version": "0.9.0",
+  "description": "Blockmetric API client and CLI for crypto derivatives data across Binance, Bybit, Hyperliquid and more: liquidation heatmaps from real positions, liquidations, open interest, funding, order flow and whales. Zero dependencies.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Blockmetric/blockmetric-sdks.git",
+    "directory": "packages/typescript"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./webhooks": {
+      "import": {
+        "types": "./dist/webhooks.d.ts",
+        "default": "./dist/webhooks.js"
+      },
+      "require": {
+        "types": "./dist/cjs/webhooks.d.ts",
+        "default": "./dist/cjs/webhooks.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "blockmetric": "./dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "TRADEMARKS.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && node build-cjs.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "typescript": "^6.0.3"
+  },
+  "keywords": [
+    "blockmetric",
+    "crypto",
+    "derivatives",
+    "liquidations",
+    "liquidation-heatmap",
+    "open-interest",
+    "hyperliquid",
+    "binance",
+    "bybit",
+    "funding",
+    "api",
+    "sdk",
+    "cli"
+  ],
+  "license": "Apache-2.0",
+  "homepage": "https://blockmetric.io/developers"
+}

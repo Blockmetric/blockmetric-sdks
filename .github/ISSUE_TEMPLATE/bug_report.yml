@@ -1,0 +1,69 @@
+name: Bug report
+description: Something in the TypeScript SDK, the Python SDK, a CLI or the MCP server does not work as documented.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Never paste an API key, webhook secret or private data here; a key prefix is enough.
+        Security issues: please follow SECURITY.md instead of opening an issue. Wrong data: report it on https://blockmetric.io/help?topic=incorrect-data#contact.
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - blockmetric (npm, TypeScript / JavaScript)
+        - blockmetric (PyPI, Python)
+        - blockmetric-mcp (local MCP server)
+        - Remote MCP server (api.blockmetric.io/mcp)
+        - Examples
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      placeholder: "0.9.0"
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Runtime and operating system
+      placeholder: "Node 22 on macOS, Python 3.12 on Ubuntu, Claude Desktop on Windows, ..."
+    validations:
+      required: true
+  - type: dropdown
+    id: access
+    attributes:
+      label: Access
+      options:
+        - No key (keyless access)
+        - Free key
+        - Paid plan
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The method, CLI command or MCP tool you called, with its arguments, and what you got (error code and message).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal code to reproduce
+      render: text
+  - type: input
+    id: request_id
+    attributes:
+      label: Request id
+      description: "`lastResponse.requestId` (TypeScript), `last_response.request_id` (Python) or `request_id` of an MCP error, if you have one."
+      placeholder: "req_..."

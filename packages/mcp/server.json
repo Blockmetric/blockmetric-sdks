@@ -1,0 +1,47 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.blockmetric/mcp",
+  "title": "Blockmetric",
+  "description": "Crypto derivatives data: liquidation heatmaps from real positions, liquidations, OI, funding, flow.",
+  "version": "0.9.0",
+  "websiteUrl": "https://blockmetric.io/docs/api/agents",
+  "icons": [
+    {
+      "src": "https://blockmetric.io/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.blockmetric.io/mcp",
+      "headers": [
+        {
+          "name": "x-api-key",
+          "description": "Optional Blockmetric API key (bm_live_...) for your plan's history and limits. Without it the server uses keyless access: 24 h of history, 60 API requests per minute and 3,000 per day per IP address (one per tool call, two for get_liquidations).",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "blockmetric-mcp",
+      "version": "0.9.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "BLOCKMETRIC_API_KEY",
+          "description": "Optional Blockmetric API key (bm_live_...) for your plan's history and limits. Without it the server uses keyless access, a daily trial: 24 h of history, 10 requests per minute and 25 per day per IP address.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

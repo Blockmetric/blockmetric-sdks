@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://blockmetric.io/help?topic=security#contact
+    about: Report security issues privately, never in a public issue (see SECURITY.md).
+  - name: Wrong or missing data
+    url: https://blockmetric.io/help?topic=incorrect-data#contact
+    about: Data reports go straight to the data team.
+  - name: Account, plan or billing question
+    url: https://blockmetric.io/help?topic=billing#contact
+    about: Questions about keys, plans and invoices.
+  - name: API documentation
+    url: https://blockmetric.io/docs/api
+    about: Endpoints, authentication, limits, the SDK guide and MCP setup.

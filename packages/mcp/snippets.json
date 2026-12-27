@@ -1,0 +1,6 @@
+{
+  "claudeDesktop": "{\n  \"mcpServers\": {\n    \"blockmetric\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"blockmetric-mcp\"\n      ],\n      \"env\": {\n        \"BLOCKMETRIC_API_KEY\": \"bm_live_…\"\n      }\n    }\n  }\n}",
+  "claudeCode": "claude mcp add --env BLOCKMETRIC_API_KEY=bm_live_… --transport stdio blockmetric -- npx -y blockmetric-mcp",
+  "claudeCodeJson": "{\n  \"mcpServers\": {\n    \"blockmetric\": {\n      \"type\": \"stdio\",\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"blockmetric-mcp\"\n      ],\n      \"env\": {\n        \"BLOCKMETRIC_API_KEY\": \"bm_live_…\"\n      }\n    }\n  }\n}",
+  "cursor": "{\n  \"mcpServers\": {\n    \"blockmetric\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"blockmetric-mcp\"\n      ],\n      \"env\": {\n        \"BLOCKMETRIC_API_KEY\": \"bm_live_…\"\n      }\n    }\n  }\n}"
+}

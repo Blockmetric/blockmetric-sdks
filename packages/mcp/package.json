@@ -1,0 +1,42 @@
+{
+  "name": "blockmetric-mcp",
+  "version": "0.9.0",
+  "description": "MCP server for Blockmetric crypto derivatives data across Binance, Bybit, Hyperliquid and more: read-only tools for AI agents (liquidation heatmaps from real positions, liquidations, open interest, funding, order flow, whales, traders, candles, screener, radar events). Zero dependencies.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Blockmetric/blockmetric-sdks.git",
+    "directory": "packages/mcp"
+  },
+  "type": "module",
+  "main": "./server.mjs",
+  "bin": {
+    "blockmetric-mcp": "./server.mjs"
+  },
+  "files": [
+    "server.mjs",
+    "config.mjs",
+    "snippets.json",
+    "tools.json",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "TRADEMARKS.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "blockmetric",
+    "crypto",
+    "derivatives",
+    "liquidations",
+    "liquidation-heatmap",
+    "open-interest",
+    "hyperliquid"
+  ],
+  "license": "Apache-2.0",
+  "homepage": "https://blockmetric.io/docs/api/agents",
+  "mcpName": "io.blockmetric/mcp"
+}

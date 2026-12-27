@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blockmetric"
+version = "0.9.0"
+description = "Blockmetric API client for crypto derivatives data across Binance, Bybit, Hyperliquid and more: liquidation heatmaps from real positions, liquidations, open interest, funding, order flow and whales. Standard library only."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "TRADEMARKS.md"]
+requires-python = ">=3.9"
+authors = [{ name = "Blockmetric" }]
+dependencies = []
+keywords = ["blockmetric", "crypto", "derivatives", "liquidations", "liquidation-heatmap", "open-interest", "hyperliquid", "binance", "bybit", "funding", "api", "sdk"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Operating System :: OS Independent",
+  "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+# to_frame(): the client itself needs nothing but the standard library.
+pandas = ["pandas>=1.5"]
+
+[project.urls]
+Homepage = "https://blockmetric.io/developers"
+Documentation = "https://blockmetric.io/docs/api"
+Repository = "https://github.com/Blockmetric/blockmetric-sdks"
+Changelog = "https://blockmetric.io/developers/changelog"
+
+[tool.setuptools]
+packages = ["blockmetric"]
+
+[tool.setuptools.package-data]
+blockmetric = ["py.typed"]

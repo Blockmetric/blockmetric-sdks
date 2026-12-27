@@ -1,0 +1,709 @@
+[
+  {
+    "name": "get_liquidation_heatmap",
+    "title": "Liquidation heatmap",
+    "description": "Where liquidations WOULD happen for one coin: the liquidation heatmap over time built from real tracked Hyperliquid positions. Returns the largest clusters of liquidatable positions above the mark (shorts) and below it (longs) in the newest snapshot, with USD at risk and the distance from the mark. Use it for \"where are the liquidation levels / magnets for BTC?\". For liquidations that already happened use get_liquidations.",
+    "inputs": [
+      "coin",
+      "hours",
+      "tf",
+      "to",
+      "top",
+      "levels"
+    ],
+    "required": [
+      "coin"
+    ]
+  },
+  {
+    "name": "get_liquidation_map",
+    "title": "Liquidation map (now)",
+    "description": "Current liquidation levels of one coin from tracked Hyperliquid positions: USD of long and short positions per price bucket right now, with totals. A snapshot; for the history over time use get_liquidation_heatmap.",
+    "inputs": [
+      "coin",
+      "top",
+      "leverage"
+    ],
+    "required": [
+      "coin"
+    ]
+  },
+  {
+    "name": "get_liquidation_pressure",
+    "title": "Liquidation pressure (all coins)",
+    "description": "Long against short liquidations near the price, from tracked Hyperliquid positions: per coin the USD of long liquidations within 1, 2, 5 and 10 % below the mark and of short liquidations within the same distance above it (cumulative), their ratio and imbalance. Ranked across coins by the chosen band: sort total (most liquidations in reach), long (most long-heavy: a drop hits more) or short (most short-heavy: a rise hits more). Use it for \"where do longs outweigh shorts within 5 %?\" or \"which coins have the most liquidations within 2 %?\". With coin: that coin only.",
+    "inputs": [
+      "coin",
+      "band",
+      "sort",
+      "minUsd",
+      "limit"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_stress_test",
+    "title": "Liquidation stress test",
+    "description": "What a price move of 1, 2, 5, 10 or 20 % each way would liquidate for one coin: the tracked Hyperliquid notional and positions whose liquidation price each move reaches, per band and cumulative, with the largest positions and (on paid plans) the resting order book in the same range. Use it for \"how much gets liquidated if BTC drops 5 %?\". move adds one custom move (paid plans).",
+    "inputs": [
+      "coin",
+      "move"
+    ],
+    "required": [
+      "coin"
+    ]
+  },
+  {
+    "name": "get_cluster_hit_rates",
+    "title": "Liquidation cluster hit rates",
+    "description": "How often the price reached large liquidation clusters of the heatmap within 4, 24 and 72 hours, measured on our own recorded clusters (a past measurement, not a forecast). With a coin also its big clusters now and how often similar past clusters were reached. Use it for \"do liquidation clusters act as magnets for ETH?\".",
+    "inputs": [
+      "coin",
+      "limit"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_liquidations",
+    "title": "Liquidations",
+    "description": "Liquidations that HAPPENED: totals of a rolling window that ends now (`hours`, default the last 24 hours, not a calendar day; long/short USD, per venue, top coins, largest single liquidation) plus the latest individual liquidations the data licence allows (from $10k by default; min_usd 0 lists every size), optionally one side. Use it for \"how much got liquidated in the last 24 hours?\" or \"latest big liquidations\". Counts as two API requests (totals and the latest list).",
+    "inputs": [
+      "hours",
+      "coin",
+      "venue",
+      "side",
+      "min_usd",
+      "limit",
+      "view"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_liquidations_by_price",
+    "title": "Liquidations by price",
+    "description": "Where the liquidations of one coin HAPPENED, per price level: USD and count of liquidated longs and shorts per price step from the stored prints of every venue, the price now and the narrowest range holding half of the USD. Use it for \"at which prices did BTC longs get liquidated this week?\". Binance amounts are a lower bound.",
+    "inputs": [
+      "coin",
+      "hours",
+      "venue",
+      "top"
+    ],
+    "required": [
+      "coin"
+    ]
+  },
+  {
+    "name": "get_whales",
+    "title": "Whale leaderboard",
+    "description": "Largest tracked Hyperliquid wallets with labels (and the label source), open notional, all-time PnL, largest position and its distance to liquidation. Use sort=near_liq for whales close to liquidation. venue=lighter, lighter_rh, dydx or gmx: the largest accounts of that venue (sort size; pnl on Lighter), each with its wallet; follow up with get_wallet and the same venue.",
+    "inputs": [
+      "sort",
+      "coin",
+      "labelled",
+      "venue",
+      "limit"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_whale_feed",
+    "title": "Whale position changes",
+    "description": "The newest position changes of tracked Hyperliquid whales, newest first: opens, closes, increases, decreases, flips and liquidations with coin, side, USD change and price. Use it for \"what did the whales just do on SOL?\". For on-chain transfers use get_movements.",
+    "inputs": [
+      "coin",
+      "min_usd",
+      "hours",
+      "limit"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_wallet",
+    "title": "Wallet detail",
+    "description": "One tracked Hyperliquid wallet: account value, open positions with leverage and liquidation prices, totals and the latest position changes (also those before we tracked it, built from its fills, marked \"from fills\"). history=true adds its open book once a day from the daily snapshot of every position (since 15 Dec 2025) and, for a vault, its account value and all-time PnL over time, within the plan history. activity=true adds one time line of its position changes and on-chain transfers (Ethereum, Arbitrum, Base), its busiest weekday and UTC hour and its flows with exchange addresses. Use it for \"what does wallet X hold?\", \"what did wallet X do before the crash?\", \"when does wallet X trade?\", \"did wallet X send funds to an exchange?\" or \"how did vault X perform?\". venue=lighter, lighter_rh, dydx or gmx (a dydx1… address selects dydx): the wallet on that venue with its accounts, open positions and latest moves between two reads; history=true adds its open book once a day from that venue's daily snapshot.",
+    "inputs": [
+      "address",
+      "venue",
+      "history",
+      "activity"
+    ],
+    "required": [
+      "address"
+    ]
+  },
+  {
+    "name": "get_funding",
+    "title": "Funding rates",
+    "description": "Funding of perpetual markets on Hyperliquid and the exchanges the data licence allows (rates as fractions, annualised = APR). view: current (default) = the rate now per coin and venue with the spread (dYdX with its one rate per market; GMX with open interest only, a pool venue pays one rate per side, both per side via get_dex_markets); predicted = the predicted next rate with each venue’s interval and next funding time; spreads = per coin the venues with the highest and lowest rate and the spread per year and day (not an executable return); heatmap = funding per UTC day of the largest coins of one venue with the cumulative funding (what a 1x long paid); predicted_history = how the predicted rate of one coin moved in 15-minute slots; interval_changes = when a venue changed the funding interval of a coin (old and new interval, the last reading with the old and the first with the new one). Use it for \"what is BTC funding?\", \"where do funding rates differ most?\" or \"which coins paid the most funding this month?\".",
+    "inputs": [
+      "view",
+      "coin",
+      "venue",
+      "basis",
+      "min_oi_usd",
+      "days",
+      "hours",
+      "limit"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_long_short",
+    "title": "Long/short positioning",
+    "description": "Long/short positioning per coin: Hyperliquid from tracked positions (USD ratio) and the account ratios of the exchanges that are not withheld, with the change over 4h, 24h, 7d and 30d (90d and 1y on plans with that much history).",
+    "inputs": [
+      "coin",
+      "limit"
+    ],
+    "required": []
+  },
+  {
+    "name": "list_coins",
+    "title": "Coin list",
+    "description": "The Hyperliquid coins with market data, largest open interest first: mark price, open interest and 24h volume in USD, funding (APR), maximum leverage and the number of tracked positions. Use it to find the exact coin name (BTC, kPEPE, xyz:TSLA) before calling another tool, or for the largest markets.",
+    "inputs": [
+      "coin",
+      "limit"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_open_interest",
+    "title": "Open interest",
+    "description": "Open interest of one coin in USD on Hyperliquid, the position DEXs we read and the exchanges the data licence allows. openInterestOneSideUsd counts every contract once on every venue: use it to compare venues and for totals; openInterestUsd is the figure in the venue’s own counting, on some of them long plus short. The value now per venue with its share and the total, plus the history per hourly or daily bucket (default the last 24 hours) with the change per venue. With venue: that one venue in 5-minute, hourly or daily buckets (first, last, change, high, low). Use it for \"is open interest rising on BTC?\" or \"on which exchange is it growing?\". Binance, Bybit, Gate, HTX, KuCoin and Bitget reach back before our own collection with each exchange’s own history.",
+    "inputs": [
+      "coin",
+      "hours",
+      "venue",
+      "tf"
+    ],
+    "required": [
+      "coin"
+    ]
+  },
+  {
+    "name": "get_live_prices",
+    "title": "Live prices",
+    "description": "The live price of Hyperliquid markets: the price of the latest trade with its time and age in seconds, for the main markets and builder-deployed ones such as xyz:TSLA, refreshed every second. Use it for \"what is BTC trading at right now?\". Funding, open interest and volume: list_coins or get_screener.",
+    "inputs": [
+      "coin",
+      "limit"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_price_spreads",
+    "title": "Price spreads between exchanges",
+    "description": "Perp price differences between venues (API 1.72.0): per coin the venue with the highest and the lowest price, the gap in % and basis points, the resting size within 1% on the two facing sides where the book is stored, the funding difference and the age of each price; plus the stablecoin board (USDT, USDC, USDe and others against 1). Stale prices and thin markets are never compared; gaps of 20% or more are flagged, not ranked. A gap is a price difference, not an executable return.",
+    "inputs": [
+      "coin",
+      "venue",
+      "min_gap_bps",
+      "same_quote",
+      "stablecoins",
+      "limit",
+      "history_hours",
+      "venue_a",
+      "venue_b"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_sentiment",
+    "title": "Market sentiment index",
+    "description": "Blockmetric Sentiment: a 0 to 100 market sentiment index (0 extreme fear, 100 extreme greed) built from data we collect: BTC momentum and volatility, BTC and ETH funding, BTC open interest change, the long/short account ratio, the liquidation imbalance and the positioning of tracked whales. Returns the value now with the score and weight of every input, and the daily value at 00:00 UTC. Use it for \"what is the crypto fear and greed reading?\" or \"how did sentiment move this month?\".",
+    "inputs": [
+      "days"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_basis",
+    "title": "Basis (perp vs index and spot)",
+    "description": "How far the perpetual of one coin trades above or below its reference price: now per venue (mark against the venue’s index or oracle price) and over a window (Hyperliquid perp vs oracle, exchange perp vs index, and perp vs spot where spot trades are recorded) with mean, lowest, highest and last basis. Positive = the perp trades above its reference. Use it for \"is BTC perp trading at a premium?\".",
+    "inputs": [
+      "coin",
+      "hours",
+      "to",
+      "tf"
+    ],
+    "required": [
+      "coin"
+    ]
+  },
+  {
+    "name": "get_events",
+    "title": "Risk radar events",
+    "description": "Risk radar events, newest first: whale moves, whales near liquidation, big liquidations, cascades, funding extremes and flips, open interest spikes, records, exploits/hacks, stablecoin depegs, TVL drops, exchange outflows, unusual outflows from tracked protocols (scored, with a confidence; later changes arrive as updates of the same case). Use it for \"what just happened?\".",
+    "inputs": [
+      "kinds",
+      "min_severity",
+      "coin",
+      "limit"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_candles",
+    "title": "Price candles",
+    "description": "OHLC price candles of one coin (UTC-aligned) with volume: the price change, high and low over the window plus the newest candles. Each candle also carries volumeAllUsd, the volume of every perpetual venue that covers the whole bucket, summed (volume venues adds the split per venue). Use it for price context next to positioning or liquidation data. Optional: price oracle for the Hyperliquid oracle reference price (not a trade price), market spot for the trade candles of a Hyperliquid USDC spot pair.",
+    "inputs": [
+      "coin",
+      "tf",
+      "price",
+      "market",
+      "volume",
+      "limit",
+      "from",
+      "to"
+    ],
+    "required": [
+      "coin"
+    ]
+  },
+  {
+    "name": "get_screener",
+    "title": "Market screener",
+    "description": "Every coin in one table: price and open-interest change, funding now and predicted, long/short, liquidations in 24 h, nearest liquidation cluster, RSI and volatility. openInterestOneSideUsd counts every contract once on every exchange, oiUsd adds up the exchanges in their own counting. Sort to find movers, crowded trades or extreme funding.",
+    "inputs": [
+      "sort",
+      "dir",
+      "coin",
+      "min_oi_usd",
+      "limit"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_orderbook",
+    "title": "Order book and walls",
+    "description": "Order book liquidity of one coin: depth within bands around the mid (bids vs asks, imbalance), the largest walls with their status (active, pulled before the price arrived, filled) and, where the venues give them, the best bid and offer with size per venue. Use it for support / resistance from resting orders. view depth: how the depth changed over a window, per venue the bid and ask USD within 0.5 %, 1 % and 2 % of the mid from the stored books.",
+    "inputs": [
+      "coin",
+      "venue",
+      "walls",
+      "view",
+      "hours"
+    ],
+    "required": [
+      "coin"
+    ]
+  },
+  {
+    "name": "get_order_flow",
+    "title": "Order flow (CVD)",
+    "description": "Taker flow of one coin over a window: buy vs sell volume, delta and cumulative volume delta in total, per venue, by print size and for tracked whales, plus the volume profile (point of control, value area). Use it for \"who is buying BTC?\".",
+    "inputs": [
+      "coin",
+      "hours",
+      "venue"
+    ],
+    "required": [
+      "coin"
+    ]
+  },
+  {
+    "name": "get_large_trades",
+    "title": "Large-trade tape",
+    "description": "The newest large taker prints (trades above the tape threshold) with side, price, size and whether a tracked whale was the taker.",
+    "inputs": [
+      "coin",
+      "venue",
+      "side",
+      "min_usd",
+      "minutes",
+      "limit"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_trades",
+    "title": "Tick trades",
+    "description": "Every trade of one Hyperliquid market, newest first: exchange time, taker side, exact price and size, USD, trade id and both wallets (buyer and seller). Perpetuals, HIP-3 markets (xyz:TSLA) and spot pairs. venue lighter: every trade of one Lighter market (BTC, 1000PEPE, spot ETH-USDC) with trade type, no wallets. Filter by side, minimum USD or one address; window clamped to the plan history. view candles: second candles from the same trades (tf 1s to 1m) with exact OHLC, volume, VWAP and taker buy volume, oldest first. For large prints on every venue use get_large_trades.",
+    "inputs": [
+      "coin",
+      "venue",
+      "side",
+      "min_usd",
+      "address",
+      "from",
+      "to",
+      "limit",
+      "view",
+      "tf"
+    ],
+    "required": [
+      "coin"
+    ]
+  },
+  {
+    "name": "get_movements",
+    "title": "Whale movements",
+    "description": "Large on-chain transfers and whale moves, newest first: exchange in/outflows, transfers between wallets, stablecoin mints and burns, bridges, DEX swaps and large Hyperliquid positions and trades, with labels where a source names the wallet.",
+    "inputs": [
+      "types",
+      "chain",
+      "asset",
+      "min_usd",
+      "labelled",
+      "limit"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_traders",
+    "title": "Trader leaderboard",
+    "description": "Hyperliquid trader leaderboard: PnL and ROI per window, account value, observed win rate, drawdown, Sharpe and style tags. Use it to find consistently profitable wallets; follow up with get_wallet.",
+    "inputs": [
+      "sort",
+      "style",
+      "address",
+      "from",
+      "to",
+      "limit"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_smart_money",
+    "title": "Smart money",
+    "description": "What the most profitable tracked wallets do: convergence events (several top wallets opening the same side of a coin within a short window) and their current net positioning per coin.",
+    "inputs": [
+      "coin",
+      "limit"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_whale_stops",
+    "title": "Whale stop and take-profit map",
+    "description": "Resting stop-loss and take-profit orders of the largest tracked Hyperliquid wallets: with a coin, the orders per price bucket (sell stops and buy take-profits below the price, buy stops and sell take-profits above) with totals; without a coin, one row per coin with its largest stop cluster below and above the price. Only these wallets on the main dex, not the whole market. Use it for \"where are whale stops on BTC?\".",
+    "inputs": [
+      "coin",
+      "view",
+      "from",
+      "to",
+      "address",
+      "kind",
+      "limit"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_whales_vs_crowd",
+    "title": "Whales vs crowd positioning",
+    "description": "Do the large accounts lean the other way from the crowd? For one coin (or ALL), the long share of tracked Hyperliquid accounts worth $10M or more (by USD) against the crowd below $10M (by accounts), now and over a window, with the gap and how often the two groups leaned opposite ways. Use it for \"are whales long or short BTC compared with retail?\".",
+    "inputs": [
+      "coin",
+      "hours"
+    ],
+    "required": [
+      "coin"
+    ]
+  },
+  {
+    "name": "get_top_positions",
+    "title": "Largest open positions",
+    "description": "The largest open positions right now, by USD: coin, side, size, entry, mark, liquidation price and its distance, leverage, unrealised PnL and the wallet (address and label). One coin or all coins, Hyperliquid by default or another perp DEX whose accounts we store. Use it for \"who holds the biggest BTC shorts?\" or \"which large positions are close to liquidation?\".",
+    "inputs": [
+      "coin",
+      "side",
+      "min_usd",
+      "venue",
+      "limit"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_cohorts",
+    "title": "Cohort positioning",
+    "description": "How wallet cohorts are positioned on one coin or on every position (ALL): by account size (shrimp to whale) and by all-time PnL (profitable, flat, losing, rekt), each with long and short USD, wallets and long share, the change of the long share over 1 h to 7 d, and the recent position changes of $50k or more with the cohorts of the wallet. Use it for \"are profitable traders long ETH?\" or \"what are whales doing on HYPE?\".",
+    "inputs": [
+      "coin",
+      "dim",
+      "cohort",
+      "limit"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_fresh_wallets",
+    "title": "Freshly funded accounts",
+    "description": "Accounts that deposited into Hyperliquid and opened a position soon after: per deposit the time, address, USD amount, asset and route, the earliest position after it (coin, side, USD, minutes after the deposit) and what is open now, with how many of all recorded deposits led to such an opening. Use it for \"are new wallets funding and going long right now?\" or to spot newly funded accounts that trade at once.",
+    "inputs": [
+      "hours",
+      "within_hours",
+      "min_usd",
+      "limit"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_insurance_fund",
+    "title": "Exchange insurance fund",
+    "description": "The insurance fund of an exchange: the newest balance per asset with its USD value, the pools (venue-wide or per symbol) and the total of one asset over a window, oldest to newest. A falling fund means liquidations were closed below their bankruptcy price. Use it for \"how big is the Binance insurance fund and did it drop this week?\".",
+    "inputs": [
+      "venue",
+      "asset",
+      "from",
+      "to"
+    ],
+    "required": [
+      "venue"
+    ]
+  },
+  {
+    "name": "get_adl",
+    "title": "Auto-deleveraging (ADL)",
+    "description": "Auto-deleveraging, kept apart from liquidations: the fills the venues themselves flag as ADL (venue, coin, side where the venue gives it, exact price, size, USD and time, newest first) and the ADL state of every exchange market now (a risk rating LOW / MEDIUM / HIGH, or the 8-hour PnL drawdown ratio against the trigger ratio and the insurance pool balance), riskiest first. Use it for \"was anyone auto-deleveraged on ETH today?\" or \"which markets are at high ADL risk right now?\".",
+    "inputs": [
+      "venue",
+      "coin",
+      "from",
+      "to",
+      "limit"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_security_incidents",
+    "title": "Security incidents",
+    "description": "Hacks, exploits, depegs and other security incidents, newest first: detector events and curated incidents with the confirmed loss and primary-source links. A loss figure that a named party states and that could not be confirmed is marked \"reported, not confirmed\" (amountStatus \"reported\", amountReported with each source) and is never a confirmed amount.",
+    "inputs": [
+      "origin",
+      "chain",
+      "min_severity",
+      "limit"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_listed_wallets",
+    "title": "Listed wallets",
+    "description": "Wallets a cited listing names (OFAC SDN list, FBI / IC3 announcements, incident post-mortems of the affected protocol), each as \"Listed as <category> by <source>, <date>\" with a link. With an address: its listings, balances and tracked on-chain movements (404 when it is not listed). The other side of a movement is never labelled by us.",
+    "inputs": [
+      "address",
+      "category",
+      "source",
+      "network",
+      "limit"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_daily_report",
+    "title": "Daily market report",
+    "description": "The daily market reports of Blockmetric Research, one per UTC day, written from stored figures of that day: liquidations by coin and venue, the largest orders, clusters, whales, funding and open interest. With date: the report of that day with its full text, section by section. Without date: the newest reports with headline, summary, coins and link. Use it for \"what happened in crypto yesterday?\", \"summarise the market on 1 December\" or \"which days had the largest liquidations lately?\". A day without a report answers 404 (the day is not over or its data was incomplete).",
+    "inputs": [
+      "date",
+      "coin",
+      "from",
+      "to",
+      "limit"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_exchange_flows",
+    "title": "Exchange flows",
+    "description": "On-chain flows into and out of exchange wallets over a window: inflow, outflow and net per exchange and asset (stablecoins, BTC, ETH). Net outflows often mean coins moving to self-custody, inflows coins ready to sell.",
+    "inputs": [
+      "hours",
+      "exchange",
+      "asset"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_my_limits",
+    "title": "Plan, limits and usage",
+    "description": "The plan behind this server's key (or keyless access): requests per minute and per day and how many are left, the history window, heatmap intervals and whether commercial use is allowed. Use it before a large research task or when a tool reports a rate limit. Not counted against the limits.",
+    "inputs": [],
+    "required": []
+  },
+  {
+    "name": "get_api_status",
+    "title": "API status",
+    "description": "Whether the Blockmetric API and its data feeds are healthy right now: overall status, API version, feeds that are delayed or down, and open incidents. Use it when data looks stale or a tool fails.",
+    "inputs": [],
+    "required": []
+  },
+  {
+    "name": "get_long_short_history",
+    "title": "Long/short ratio history",
+    "description": "The long/short history of one coin, oldest first: per 5-minute, hourly or daily bucket the tracked Hyperliquid positions (USD and wallets per side, ratio) and the account ratios of the exchanges that publish them, as far back as each history reaches. Nothing is interpolated: a bucket without a stored value is missing. Use it for \"how did the BTC long/short ratio move this month?\"; for the ratio now and its changes over 4 h to 1 y use get_long_short.",
+    "inputs": [
+      "coin",
+      "tf",
+      "from",
+      "to",
+      "limit",
+      "cursor",
+      "fields"
+    ],
+    "required": [
+      "coin"
+    ]
+  },
+  {
+    "name": "get_spot_pairs",
+    "title": "Hyperliquid spot pairs",
+    "description": "The Hyperliquid spot pairs quoted in USDC, largest 24h volume first: the pair key to pass as the coin of get_candles with market spot (e.g. @142 or PURR/USDC), base and quote token, 24h volume in USD, whether it is the canonical pair of its token and whether its candles are live. Use it to find a spot pair before asking for its candles.",
+    "inputs": [
+      "limit",
+      "fields"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_spot_pair_history",
+    "title": "Hyperliquid spot pair history",
+    "description": "The stored market context of one Hyperliquid spot pair, oldest first: per reading mark, mid, price 24 h before, 24h notional volume, circulating and total supply, every 5 minutes for pairs with $10,000+ of 24h volume, else hourly (and hourly after 35 days). Use it for \"how did the supply or volume of PURR move this month?\"; find the pair with get_spot_pairs first.",
+    "inputs": [
+      "pair",
+      "from",
+      "to",
+      "limit",
+      "cursor"
+    ],
+    "required": [
+      "pair"
+    ]
+  },
+  {
+    "name": "get_open_interest_by_price",
+    "title": "Open interest added per price band",
+    "description": "Where open interest was added and removed per price band over a window: the \"open interest added at this price\" layer of the heatmap, from the stored open interest and mark price of each venue in 5-minute steps (addedUsd, removedUsd, net per band). venue all (default) sums the exchanges of the heatmap; one venue at a time for the others. Use it for \"at which prices did BTC open interest build up today?\".",
+    "inputs": [
+      "coin",
+      "hours",
+      "from",
+      "to",
+      "venue",
+      "bandPct"
+    ],
+    "required": [
+      "coin"
+    ]
+  },
+  {
+    "name": "get_liquidation_wallets",
+    "title": "Wallets behind a liquidation level",
+    "description": "The tracked Hyperliquid wallets whose position in a coin would be liquidated in a price band right now: size, side, leverage, liquidation price, distance from the mark and a link to the wallet page. Ask for a band (lo and hi), the heatmap row holding a price (price), or the largest levels above and below the mark (clusters, default 3). Use it for \"who gets liquidated if BTC drops to 90,000?\". Now only; reconstructed history has no wallets.",
+    "inputs": [
+      "coin",
+      "lo",
+      "hi",
+      "price",
+      "clusters",
+      "side",
+      "minUsd",
+      "limit"
+    ],
+    "required": [
+      "coin"
+    ]
+  },
+  {
+    "name": "get_position_concentration",
+    "title": "Position concentration of a coin",
+    "description": "How concentrated the tracked Hyperliquid positions of one coin are: the share of the long and of the short notional held by the largest one, five and ten wallets (top1, top5, top10), the number of wallets and the notional per side, the largest single position with its share, and the change over 24 hours among wallets tracked that long. Use it for \"do a few whales hold most of the ETH shorts?\".",
+    "inputs": [
+      "coin"
+    ],
+    "required": [
+      "coin"
+    ]
+  },
+  {
+    "name": "get_vaults",
+    "title": "Hyperliquid vaults",
+    "description": "Hyperliquid vaults with TVL, APR, PnL (day, week, month, all time), leader, age, followers and commission, sorted by the chosen column. Keyless and free keys read the 25 largest open vaults; Pro and up every vault, search, closed vaults and a minimum TVL. Use it for \"which Hyperliquid vaults made the most this month?\".",
+    "inputs": [
+      "sort",
+      "minTvl",
+      "closed",
+      "q",
+      "limit"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_hyperliquid_protocol",
+    "title": "Hyperliquid protocol state",
+    "description": "The Hyperliquid protocol state: the Assistance Fund buybacks (HYPE bought, USD spent and average price over 24 h, 7 d, 30 d and since the start, per UTC day, the newest fills), its holdings, the HYPE supply and HLP (TVL, APR, PnL, account value over time). Use it for \"how much HYPE did the Assistance Fund buy this week?\".",
+    "inputs": [
+      "days",
+      "recent"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_correlation",
+    "title": "Correlation and beta to BTC",
+    "description": "Correlation and beta of daily returns to BTC per coin over the windows of the plan (30 days keyless, 30 and 90 days with a free key, up to 365 days on Pro and up), from stored daily candles; a window with less than 80 % of its days is null. Default: the largest Hyperliquid coins by open interest. Use it for \"which altcoins move most with BTC?\".",
+    "inputs": [
+      "coins",
+      "limit"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_cluster_observations",
+    "title": "Liquidation cluster observations",
+    "description": "The single liquidation clusters behind the hit rates, newest first: each large cluster of the tracked Hyperliquid positions as recorded (price bucket, USD, positions, mark and distance then, rank) with its outcome for one horizon: reached (with the time it took), not_reached or open. Filters coin, side, outcome, horizon (4, 24 or 72 h), from, to. Use it to check single cases; for the rates use get_cluster_hit_rates.",
+    "inputs": [
+      "coin",
+      "side",
+      "outcome",
+      "horizon",
+      "from",
+      "to",
+      "limit",
+      "cursor",
+      "fields"
+    ],
+    "required": []
+  },
+  {
+    "name": "get_spot_perp_flow",
+    "title": "CVD spot vs perp",
+    "description": "Whether spot or the perpetual market is doing the net buying of a coin: taker buy and sell USD and the net delta of the spot markets and of every perpetual venue over the same bars, the cumulative deltas (CVD) from the first common bar, and the perp of the spot venues alone. Bars missing on either side are left out, never zero. Use it for \"is the BTC rally spot-led or perp-led?\".",
+    "inputs": [
+      "coin",
+      "hours",
+      "from",
+      "stepMinutes"
+    ],
+    "required": [
+      "coin"
+    ]
+  },
+  {
+    "name": "get_daily_positions",
+    "title": "Daily positions on DEX venues",
+    "description": "The daily snapshot of the positions on the DEX venues that keep only the current state per account (venue lighter, lighter_rh, dydx or gmx; every UTC day stores the positions read that day): per day positions, accounts, long and short notional and the long share for one coin or ALL, plus the largest positions of the newest day with account, side, size, entry and liquidation price. Use it for \"how did dYdX BTC positioning change this month?\".",
+    "inputs": [
+      "venue",
+      "coin",
+      "days",
+      "limit"
+    ],
+    "required": [
+      "venue"
+    ]
+  },
+  {
+    "name": "get_dex_markets",
+    "title": "DEX market series",
+    "description": "The market series of the DEX venues dydx and gmx: without coin the newest 5-minute bucket of every market, with coin that market over the window. Per row the oracle mark, open interest as the venue counts it (dYdX one side, GMX long plus short), the hourly funding of the long side and, for GMX, each side’s own rate. Use it for \"what are GMX long and short funding rates on ETH?\".",
+    "inputs": [
+      "venue",
+      "coin",
+      "hours"
+    ],
+    "required": [
+      "venue"
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "name": "blockmetric-quickstart",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "blockmetric": "^0.9.0"
+  }
+}

@@ -1,0 +1,33 @@
+name: Feature request
+description: Suggest a method, option, CLI command, MCP tool or example.
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      multiple: true
+      options:
+        - blockmetric (npm, TypeScript / JavaScript)
+        - blockmetric (PyPI, Python)
+        - blockmetric-mcp / remote MCP server
+        - Examples
+        - API (new data or endpoint)
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: What do you want to do?
+      description: The task or question you want to solve with the data, for example a bot, a backtest or an agent workflow.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help?
+      description: The method, parameter, field or tool you have in mind, ideally with a short code sketch.
+  - type: textarea
+    id: workaround
+    attributes:
+      label: How do you solve it today?
