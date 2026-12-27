@@ -31,9 +31,11 @@ jobs:
       - run: node dist/bin.js --help
 
   python:
-    runs-on: ubuntu-latest
+    # Python 3.9 is not available on newer images.
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
+      fail-fast: false
       matrix:
         python-version: ['3.9', '3.13']
     defaults:
